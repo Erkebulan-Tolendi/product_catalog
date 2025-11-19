@@ -1,0 +1,44 @@
+version: "3"
+
+tasks:
+  flutter:get:
+    desc: Get flutter dependencies
+    summary: |
+      Get flutter dependencies
+    cmds:
+      - flutter pub get
+
+  dart:gen:
+    desc: Generate dart files
+    summary: |
+      Run codegen
+    cmds:
+      - dart run build_runner build -d
+
+  f:run:
+    desc: Clean, get, codegen
+    summary: |
+      Run codegen
+    cmds:
+      - flutter clean
+      - flutter pub get
+      - dart run build_runner build -d
+
+  dart:gen:watch:
+    desc: Generate dart files
+    summary: |
+      Watch codegen
+    cmds:
+      - dart run build_runner watch -d
+
+  fastlane:beta:
+    desc: Upload to TF
+    summary: |
+      Initialize template for development.
+      Safe to be deleted for production.
+    cmds:
+      - flutter clean
+      - flutter pub get
+      - dart run build_runner build -d
+      - cd ios
+      - fastlane beta
